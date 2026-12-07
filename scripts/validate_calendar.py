@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check weekday lifting, weekend cardio, and stable subscription identities."""
+"""Check the six-day two-lift rotation and stable subscription identities."""
 
 from __future__ import annotations
 
@@ -13,11 +13,11 @@ PUBLIC = ROOT / "public"
 FILES = {"lifting.ics": 7, "cardio.ics": 0, "workouts.ics": 7}
 SPLIT = {
     0: "Chest",
-    1: "Back",
-    2: "Legs",
-    3: "Arms",
-    4: "Shoulders",
-    5: "Long Run",
+    1: "Legs",
+    2: "Shoulders",
+    3: "Back",
+    4: "Arms",
+    5: "Legs",
     6: "Swim",
 }
 EVENT_IDS = {
@@ -29,55 +29,52 @@ EVENT_IDS = {
     5: "saturday-long-run",
     6: "sunday-swim",
 }
-PATHS = ("Weights", "DB only", "KB only")
-ABS_FINISHERS = {
-    "Weights": "Kneeling rope cable crunch",
-    "DB only": "DB weighted crunch",
-    "KB only": "KB weighted crunch",
+LIFTS = {
+    "Chest": ("Flat bench press", "Incline dumbbell press"),
+    "Legs": ("Squat or leg press (choose one)", "Romanian deadlift (RDL)"),
+    "Shoulders": ("Overhead press", "Wide-grip cable upright row"),
+    "Back": ("Pull-ups", "Seated cable row / low row"),
+    "Arms": ("Chin-ups (palms toward you)", "Close-grip bench press"),
 }
+LOG_FORM_URL = (
+    "https://docs.google.com/forms/d/e/"
+    "1FAIpQLSdow-9RJsW8BFIKvPCnewVOcb3cKO0uLMo1UWAcH5WPHzpDcg/"
+    "viewform?usp=publish-editor"
+)
 
 
-def validate_description(description: str, label: str) -> None:
+def validate_description(description: str, workout: str, label: str) -> None:
     notes = re.sub(
         r"\\([nN,;\\])",
         lambda match: "\n" if match.group(1) in ("n", "N") else match.group(1),
         description,
     )
-    assert notes.startswith("Weights\n"), f"{label}: notes should start with Weights"
+    first, second = LIFTS[workout]
+    assert notes.startswith(f"1. {first}\n2. {second}\n\n"), (
+        f"{label}: put the two selected lifts first"
+    )
+    assert len(re.findall(r"^\d+\.\s+", notes, re.M)) == 2, (
+        f"{label}: expected exactly two numbered lifts"
+    )
+    assert "Repeat these same two lifts every week. Choose your sets and reps." in notes, (
+        f"{label}: missing weekly repetition and flexible set/rep guidance"
+    )
+    assert not re.search(r"^(Weights|DB only|KB only)\s*$", notes, re.M), (
+        f"{label}: obsolete equipment paths remain"
+    )
+    assert not re.search(
+        r"\b\d+\s*[x×]\s*\d+|\b\d+(?:\s*[-–]\s*\d+)?\s*(?:sets?|reps?)\b",
+        notes,
+        re.I,
+    ), f"{label}: sets and reps should be flexible"
     assert not any(text in notes for text in (
-        "Progress each path", "Crunches:", "Rest 2 min", "Week 4:",
-        "light on the first lift", "ramp-up sets",
-    )), f"{label}: explanatory notes remain"
-    assert not re.search(r"\b\d{1,2}:\d{2}\b|\bsauna\b|\bmile\b|swaps", notes, re.I), (
-        f"{label}: obsolete timed itinerary or swap-only notes"
+        "Progress each path", "Crunches:", "Week 4:", "weighted crunch",
+        "rope cable crunch", "Pick one path.",
+    )), f"{label}: obsolete accessory or progression instructions remain"
+    assert notes.count("Log workout:") == 1, f"{label}: expected one logging link"
+    assert notes.endswith(f"Log workout:\n{LOG_FORM_URL}"), (
+        f"{label}: changed or missing workout logging URL"
     )
-    headings = list(re.finditer(r"^(Weights|DB only|KB only)\s*$", notes, re.M))
-    assert tuple(match.group(1) for match in headings) == PATHS, (
-        f"{label}: expected one block for each equipment path"
-    )
-    for index, heading in enumerate(headings):
-        end = headings[index + 1].start() if index + 1 < len(headings) else len(notes.split("\n\nLog workout:")[0])
-        block = notes[heading.end():end]
-        assert "Warm-up: 1 x 15–20" in block, (
-            f"{label}: {heading.group(1)} needs a separate warm-up prescription"
-        )
-        exercises = [
-            line for line in block.splitlines()
-            if not line.startswith("Warm-up:") and re.search(r"\b\d+\s*[x×]\s*\d+", line)
-        ]
-        assert len(exercises) == 4, (
-            f"{label}: {heading.group(1)} needs three lifts and a weighted abs finisher"
-        )
-        assert ABS_FINISHERS[heading.group(1)] in exercises[-1], (
-            f"{label}: {heading.group(1)} needs its weighted abs finisher last"
-        )
-        working_sets = [
-            int(re.search(r"\b(\d+)\s*[x×]\s*\d+", line).group(1))
-            for line in exercises
-        ]
-        assert working_sets == [4, 2, 2, 2], (
-            f"{label}: {heading.group(1)} needs four main-lift working sets and 2/2/2 accessories"
-        )
 
 
 def events_in(text: str) -> list[dict[str, str]]:
@@ -119,22 +116,32 @@ def main() -> None:
                 f"{filename}: wrong first occurrence"
             )
             assert start.hour == 6 and start.minute == 15, f"{filename}: not 6:15 AM"
-            minutes = 60 if day == 5 else 30
-            assert end - start == timedelta(minutes=minutes), (
-                f"{filename}: {SPLIT[day]} should be {minutes} minutes"
+            assert end - start == timedelta(minutes=30), (
+                f"{filename}: {SPLIT[day]} should be 30 minutes"
             )
             assert event["SUMMARY"] == SPLIT[day], f"{filename}: wrong workout title"
             assert event["RRULE"] == "FREQ=WEEKLY", f"{filename}: not recurring"
-            assert int(event["SEQUENCE"]) >= 13, f"{filename}: stale update sequence"
+            assert int(event["SEQUENCE"]) >= 14, f"{filename}: stale update sequence"
             assert "Pick one path. 30 min. Working sets:" not in event["DESCRIPTION"], (
                 f"{filename}: removed introductory header remains"
             )
-            if day < 5:
-                validate_description(event["DESCRIPTION"], f"{filename}: {event['SUMMARY']}")
+            if day < 6:
+                validate_description(
+                    event["DESCRIPTION"], event["SUMMARY"],
+                    f"{filename}: {event['SUMMARY']}",
+                )
+                assert event["CATEGORIES"] == f"FITNESS,LIFTING,{SPLIT[day].upper()}", (
+                    f"{filename}: wrong lifting categories"
+                )
+                assert event["LOCATION"] == "Gym", f"{filename}: lifting location should be Gym"
             else:
                 assert "Log workout:" not in event["DESCRIPTION"], (
-                    f"{filename}: weekend event should not include the lifting log link"
+                    f"{filename}: swim should not include the lifting log link"
                 )
+                assert event["CATEGORIES"] == "FITNESS,CARDIO,SWIMMING", (
+                    f"{filename}: changed swim categories"
+                )
+                assert event["LOCATION"] == "Pool", f"{filename}: changed swim location"
             feed_id = "all" if filename == "workouts.ics" else "lifting"
             expected_uid = f"{feed_id}-{EVENT_IDS[day]}@workout-calendar.rowlandpettit"
             assert event["UID"] == expected_uid, f"{filename}: changed subscription UID"

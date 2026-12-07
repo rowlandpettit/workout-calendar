@@ -1,22 +1,29 @@
 # Rowland Fitness Calendar
 
-Weekday strength, Saturday long run, and Sunday swim published as subscribed calendars.
+Two lifts per workout. Repeat the same six-day lifting rotation every week.
 
 ## Weekly plan
 
-Monday chest, Tuesday back, Wednesday legs, Thursday arms, Friday shoulders.
-Weekday lifts run 6:15–6:45 AM. Saturday Long Run runs 6:15–7:15 AM beginning November 21, 2026; Sunday Swim runs 6:15–6:45 AM beginning November 22, 2026. All use local floating time, including when traveling.
+| Day | Focus | Lift 1 | Lift 2 | Purpose |
+| --- | --- | --- | --- | --- |
+| Monday | Chest | Flat bench press | Incline dumbbell press | Two pressing angles: flat and incline |
+| Tuesday | Legs | Squat or leg press (choose one) | Romanian deadlift (RDL) | Knee-dominant lift + hip hinge |
+| Wednesday | Shoulders | Overhead press | Wide-grip cable upright row | Overhead pressing + side delts and traps |
+| Thursday | Back | Pull-ups | Seated cable row / low row | Vertical pull + horizontal pull |
+| Friday | Arms | Chin-ups (palms toward you) | Close-grip bench press | Biceps-focused pull + triceps-focused press |
+| Saturday | Legs | Squat or leg press (choose one) | Romanian deadlift (RDL) | Repeat Tuesday's pair |
 
-Each weekday event contains three complete alternatives. Choose **one**:
+Go to the gym, warm up, and do those two lifts. Choose your sets and reps, keep
+your reps controlled, and log what you do. Keep returning to the same movements
+each week. Both leg days are **squat OR leg press, then RDLs**: two lifts total.
 
-- **Weights:** full gym, including barbell, bench, rack, dumbbells, and cables.
-- **DB only:** dumbbells and bodyweight; a bench is optional where a floor alternative is listed.
-- **KB only:** kettlebells and bodyweight; the leg session uses two bells.
+Each lifting event starts with its two numbered lifts, followed by a short
+explanation and the existing Google Form logging link. There are no prescribed
+set/rep counts or additional accessory exercises.
 
-Each path has four exercises and ten working sets: 4 / 2 / 2 / 2.
-The first exercise in every path is a compound lift with four heavy working sets.
-Warm-up: 1 x 15–20. Each path ends with weighted abs.
-Each weekday event retains the Google Form logging link.
+The six lifting sessions run 6:15–6:45 AM. Sunday remains Swim, 6:15–6:45 AM.
+All use local floating time, including when traveling. Saturday's existing
+calendar slot now contains Legs in place of Long Run.
 
 ## Subscribe
 
@@ -30,16 +37,18 @@ The retired cardio feed stays published empty for existing subscribers.
 ## Edit and publish
 
 Edit `workouts.toml` for titles, days, start times, durations, or notes.
-New weekend events use per-event start_date anchors to avoid adding past sessions.
 Keep existing event IDs, feed IDs, namespace, and recurrence anchors stable so calendar
 clients update existing series. Increase `settings.sequence` when publishing edits.
+The legacy `saturday-long-run` ID is deliberately retained for Saturday Legs so
+subscribers receive an update to the existing series instead of a duplicate.
 
 ```bash
 make validate
 ```
 
 This generates `public/lifting.ics`, `public/cardio.ics`, `public/workouts.ics`,
-and the subscription page, then checks the schedule and complete workout paths.
+and the subscription page, then checks the six-day split, two-lift notes,
+logging links, and stable subscription identities.
 Generated files are not tracked in git.
 
 Push to `main` to generate, validate, and deploy through GitHub Actions to GitHub Pages.

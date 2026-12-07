@@ -4,7 +4,7 @@ timezone = "America/New_York"
 floating_times = true
 namespace = "workout-calendar.rowlandpettit"
 site_url = "https://rowlandpettit.com/workout-calendar"
-sequence = 13
+sequence = 14
 
 [logging]
 form_url = "https://docs.google.com/forms/d/e/1FAIpQLSdow-9RJsW8BFIKvPCnewVOcb3cKO0uLMo1UWAcH5WPHzpDcg/viewform?usp=publish-editor"
@@ -13,7 +13,7 @@ sheet_url = "https://docs.google.com/spreadsheets/d/1-Dyw9VvBLnzCFyju-YB5v7cMg6b
 [feeds.lifting]
 name = "Rowland Fitness - Lifting"
 filename = "lifting.ics"
-description = "Weekday strength with independent Weights, DB only, and KB only paths; Saturday long run; Sunday swim."
+description = "Six lifting days, two lifts per session: Chest, Legs, Shoulders, Back, Arms, Legs. Sunday swim."
 color = "#1f7a5c"
 
 [feeds.cardio]
@@ -32,173 +32,98 @@ duration_minutes = 30
 location = "Gym"
 categories = ["FITNESS", "LIFTING", "CHEST"]
 description = """
-Weights
-Warm-up: 1 x 15–20
-Bench press — 4 x 4–6
-Incline DB press — 2 x 6–10
-Cable fly — 2 x 10–15
-Kneeling rope cable crunch — 2 x 8–12
+1. Flat bench press
+2. Incline dumbbell press
 
-DB only
-Warm-up: 1 x 15–20
-DB bench or floor press — 4 x 6–8
-DB squeeze floor press — 2 x 8–12
-Push-up — 2 x 8–15
-DB weighted crunch — 2 x 8–12
-
-KB only
-Warm-up: 1 x 15–20
-KB floor press — 4 x 6–8/side
-KB crush floor press — 2 x 8–12
-Push-up — 2 x 8–15
-KB weighted crunch — 2 x 8–12
-
+Two pressing angles: flat and incline.
+Repeat these same two lifts every week. Choose your sets and reps.
 """
 
 [[events]]
 feed = "lifting"
 id = "lower-a"
-summary = "Back"
-day = "TU"
-start = "06:15"
-duration_minutes = 30
-location = "Gym"
-categories = ["FITNESS", "LIFTING", "BACK"]
-description = """
-Weights
-Warm-up: 1 x 15–20
-Barbell row — 4 x 5–8
-Lat pulldown — 2 x 6–10
-Barbell shrug — 2 x 10–15
-Kneeling rope cable crunch — 2 x 8–12
-
-DB only
-Warm-up: 1 x 15–20
-DB row — 4 x 6–8/side
-DB floor pullover — 2 x 8–12
-DB shrug — 2 x 10–15
-DB weighted crunch — 2 x 8–12
-
-KB only
-Warm-up: 1 x 15–20
-KB row — 4 x 6–8/side
-KB floor pullover — 2 x 8–12
-KB shrug — 2 x 10–15
-KB weighted crunch — 2 x 8–12
-
-"""
-
-[[events]]
-feed = "lifting"
-id = "wednesday-choice"
 summary = "Legs"
-day = "WE"
+day = "TU"
 start = "06:15"
 duration_minutes = 30
 location = "Gym"
 categories = ["FITNESS", "LIFTING", "LEGS"]
 description = """
-Weights
-Warm-up: 1 x 15–20
-Back squat — 4 x 4–6
-Barbell Romanian deadlift — 2 x 6–8
-Barbell reverse lunge — 2 x 8–10/leg
-Kneeling rope cable crunch — 2 x 8–12
+1. Squat or leg press (choose one)
+2. Romanian deadlift (RDL)
 
-DB only
-Warm-up: 1 x 15–20
-DB front squat — 4 x 6–8
-DB Romanian deadlift — 2 x 8–10
-DB reverse lunge — 2 x 8–10/leg
-DB weighted crunch — 2 x 8–12
-
-KB only
-Warm-up: 1 x 15–20
-Double KB front squat — 4 x 6–8
-Double KB Romanian deadlift — 2 x 8–10
-KB reverse lunge — 2 x 8–10/leg
-KB weighted crunch — 2 x 8–12
-
+One knee-dominant lift and one hip hinge. Squat OR leg press, then RDLs.
+Repeat these same two lifts every week. Choose your sets and reps.
 """
 
 [[events]]
 feed = "lifting"
-id = "upper-b"
-summary = "Arms"
-day = "TH"
-start = "06:15"
-duration_minutes = 30
-location = "Gym"
-categories = ["FITNESS", "LIFTING", "ARMS"]
-description = """
-Weights
-Warm-up: 1 x 15–20
-Close-grip bench press — 4 x 4–6
-Barbell curl — 2 x 8–12
-Rope triceps pressdown — 2 x 10–15
-Kneeling rope cable crunch — 2 x 8–12
-
-DB only
-Warm-up: 1 x 15–20
-Close-grip DB floor press — 4 x 6–8
-DB hammer curl — 2 x 8–12
-DB floor triceps extension — 2 x 10–12
-DB weighted crunch — 2 x 8–12
-
-KB only
-Warm-up: 1 x 15–20
-Close-grip KB floor press — 4 x 6–8
-KB curl — 2 x 8–12/side
-KB floor triceps extension — 2 x 10–12
-KB weighted crunch — 2 x 8–12
-
-"""
-
-[[events]]
-feed = "lifting"
-id = "lower-b"
+id = "wednesday-choice"
 summary = "Shoulders"
-day = "FR"
+day = "WE"
 start = "06:15"
 duration_minutes = 30
 location = "Gym"
 categories = ["FITNESS", "LIFTING", "SHOULDERS"]
 description = """
-Weights
-Warm-up: 1 x 15–20
-Barbell overhead press — 4 x 4–6
-DB lateral raise — 2 x 10–15
-DB rear-delt fly — 2 x 10–15
-Kneeling rope cable crunch — 2 x 8–12
+1. Overhead press
+2. Wide-grip cable upright row
 
-DB only
-Warm-up: 1 x 15–20
-DB shoulder press — 4 x 6–8
-DB lateral raise — 2 x 10–15
-DB rear-delt fly — 2 x 10–15
-DB weighted crunch — 2 x 8–12
+Overhead pressing plus side delts and traps.
+Repeat these same two lifts every week. Choose your sets and reps.
+"""
 
-KB only
-Warm-up: 1 x 15–20
-KB strict press — 4 x 6–8/side
-KB rear-delt row — 2 x 10–12/side
-KB suitcase march — 2 x 20–30 steps/side
-KB weighted crunch — 2 x 8–12
+[[events]]
+feed = "lifting"
+id = "upper-b"
+summary = "Back"
+day = "TH"
+start = "06:15"
+duration_minutes = 30
+location = "Gym"
+categories = ["FITNESS", "LIFTING", "BACK"]
+description = """
+1. Pull-ups
+2. Seated cable row / low row
 
+One vertical pull and one horizontal pull.
+Repeat these same two lifts every week. Choose your sets and reps.
+"""
+
+[[events]]
+feed = "lifting"
+id = "lower-b"
+summary = "Arms"
+day = "FR"
+start = "06:15"
+duration_minutes = 30
+location = "Gym"
+categories = ["FITNESS", "LIFTING", "ARMS"]
+description = """
+1. Chin-ups (palms toward you)
+2. Close-grip bench press
+
+A biceps-focused pull and a triceps-focused press.
+Repeat these same two lifts every week. Choose your sets and reps.
 """
 
 [[events]]
 feed = "lifting"
 id = "saturday-long-run"
 start_date = "2026-11-16"
-summary = "Long Run"
+summary = "Legs"
 day = "SA"
 start = "06:15"
-duration_minutes = 60
-location = ""
-categories = ["FITNESS", "CARDIO", "RUNNING"]
-log_link = false
-description = ""
+duration_minutes = 30
+location = "Gym"
+categories = ["FITNESS", "LIFTING", "LEGS"]
+description = """
+1. Squat or leg press (choose one)
+2. Romanian deadlift (RDL)
+
+One knee-dominant lift and one hip hinge. Repeat the same pair as Tuesday.
+Repeat these same two lifts every week. Choose your sets and reps.
+"""
 
 [[events]]
 feed = "lifting"

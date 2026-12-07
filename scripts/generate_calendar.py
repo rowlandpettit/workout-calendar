@@ -348,7 +348,7 @@ def generate(root: Path) -> None:
     all_feed = {
         "name": "Rowland Fitness - All Workouts",
         "filename": "workouts.ics",
-        "description": "Weekday strength with independent Weights, DB only, and KB only paths; Saturday long run; Sunday swim.",
+        "description": feeds["lifting"]["description"],
         "color": "#2f5d8c",
     }
     all_lines = calendar_lines(
