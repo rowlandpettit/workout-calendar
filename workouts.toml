@@ -4,7 +4,7 @@ timezone = "America/New_York"
 floating_times = true
 namespace = "workout-calendar.rowlandpettit"
 site_url = "https://rowlandpettit.com/workout-calendar"
-sequence = 14
+sequence = 15
 
 [logging]
 form_url = "https://docs.google.com/forms/d/e/1FAIpQLSdow-9RJsW8BFIKvPCnewVOcb3cKO0uLMo1UWAcH5WPHzpDcg/viewform?usp=publish-editor"
@@ -13,7 +13,7 @@ sheet_url = "https://docs.google.com/spreadsheets/d/1-Dyw9VvBLnzCFyju-YB5v7cMg6b
 [feeds.lifting]
 name = "Rowland Fitness - Lifting"
 filename = "lifting.ics"
-description = "Six lifting days, two lifts per session: Chest, Legs, Shoulders, Back, Arms, Legs. Sunday swim."
+description = "Six lifting days: Chest, Legs, Shoulders, Back, Arms, Legs. Two lifts per session; back day adds back extensions as a third movement. Sunday swim."
 color = "#1f7a5c"
 
 [feeds.cardio]
@@ -85,9 +85,10 @@ categories = ["FITNESS", "LIFTING", "BACK"]
 description = """
 1. Pull-ups
 2. Seated cable row / low row
+3. Back extensions
 
-One vertical pull and one horizontal pull.
-Repeat these same two lifts every week. Choose your sets and reps.
+One vertical pull, one horizontal pull, and back extensions.
+Repeat these same three movements every week. Choose your sets and reps.
 """
 
 [[events]]

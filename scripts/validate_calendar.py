@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the six-day two-lift rotation and stable subscription identities."""
+"""Check the six-day rotation, back-day extension, and stable subscriptions."""
 
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ LIFTS = {
     "Chest": ("Flat bench press", "Incline dumbbell press"),
     "Legs": ("Squat or leg press (choose one)", "Romanian deadlift (RDL)"),
     "Shoulders": ("Overhead press", "Wide-grip cable upright row"),
-    "Back": ("Pull-ups", "Seated cable row / low row"),
+    "Back": ("Pull-ups", "Seated cable row / low row", "Back extensions"),
     "Arms": ("Chin-ups (palms toward you)", "Close-grip bench press"),
 }
 LOG_FORM_URL = (
@@ -49,14 +49,16 @@ def validate_description(description: str, workout: str, label: str) -> None:
         lambda match: "\n" if match.group(1) in ("n", "N") else match.group(1),
         description,
     )
-    first, second = LIFTS[workout]
-    assert notes.startswith(f"1. {first}\n2. {second}\n\n"), (
-        f"{label}: put the two selected lifts first"
+    lifts = LIFTS[workout]
+    prefix = "\n".join(f"{index}. {lift}" for index, lift in enumerate(lifts, start=1))
+    assert notes.startswith(f"{prefix}\n\n"), (
+        f"{label}: put the selected movements first"
     )
-    assert len(re.findall(r"^\d+\.\s+", notes, re.M)) == 2, (
-        f"{label}: expected exactly two numbered lifts"
+    assert len(re.findall(r"^\d+\.\s+", notes, re.M)) == len(lifts), (
+        f"{label}: expected exactly {len(lifts)} numbered movements"
     )
-    assert "Repeat these same two lifts every week. Choose your sets and reps." in notes, (
+    repetition = "three movements" if workout == "Back" else "two lifts"
+    assert f"Repeat these same {repetition} every week. Choose your sets and reps." in notes, (
         f"{label}: missing weekly repetition and flexible set/rep guidance"
     )
     assert not re.search(r"^(Weights|DB only|KB only)\s*$", notes, re.M), (
@@ -121,7 +123,7 @@ def main() -> None:
             )
             assert event["SUMMARY"] == SPLIT[day], f"{filename}: wrong workout title"
             assert event["RRULE"] == "FREQ=WEEKLY", f"{filename}: not recurring"
-            assert int(event["SEQUENCE"]) >= 14, f"{filename}: stale update sequence"
+            assert int(event["SEQUENCE"]) >= 15, f"{filename}: stale update sequence"
             assert "Pick one path. 30 min. Working sets:" not in event["DESCRIPTION"], (
                 f"{filename}: removed introductory header remains"
             )
