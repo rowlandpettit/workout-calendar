@@ -11,6 +11,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from heavyset import write_heavyset
+
 try:
     import tomllib
 except ModuleNotFoundError as exc:
@@ -303,6 +305,7 @@ def write_index(public_dir: Path, feeds: dict, settings: Settings) -> None:
   <main>
     <h1>Rowland Fitness Calendar</h1>
     <p>Subscribe once. Edit <code>workouts.toml</code>. Regenerate and push.</p>
+    <p><a href="heavyset/">Copy for HeavySet</a></p>
     <ul>
       {"".join(links)}
     </ul>
@@ -367,6 +370,7 @@ def generate(root: Path) -> None:
     }
     all_feeds["all"] = all_feed
     write_index(public_dir, all_feeds, settings)
+    write_heavyset(public_dir, events)
 
 
 def main() -> None:

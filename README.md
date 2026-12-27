@@ -36,6 +36,22 @@ Both active feeds contain the same seven workouts. Subscribe to only one.
 The existing lifting.ics URL also carries the weekend sessions so current subscribers receive the full week without changing subscriptions.
 The retired cardio feed stays published empty for existing subscribers.
 
+## HeavySet
+
+Open [Weekly lifts](https://rowlandpettit.com/workout-calendar/heavyset/) on iPhone
+and tap **Copy for HeavySet**. In HeavySet, open **Routines → Import**, review
+the text, tap **Import** again and choose a folder. HeavySet Advanced is required
+to perform an imported routine. See the [import guide](https://heavyset.app/help/import-export/import-export-plain-text).
+
+The calendar build generates the [plain text plan](https://rowlandpettit.com/workout-calendar/heavyset/routines.txt)
+from the numbered movements in each lifting event. Keep those lines first,
+separated from the rest of the notes by a blank line. Both leg days share
+two choices. Pick one routine per session. The Sunday swim stays on the calendar.
+
+GitHub updates the page on each successful deployment. HeavySet keeps its own
+copy. Import once and reuse the routines. For changes, copy just the affected
+routine and check for duplicates in HeavySet. The page never reads workout logs.
+
 ## Edit and publish
 
 Edit `workouts.toml` for titles, days, start times, durations, or notes.

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime, timedelta
+from html import unescape
 from pathlib import Path
 import re
 
@@ -92,7 +93,33 @@ def events_in(text: str) -> list[dict[str, str]]:
     return events
 
 
+def validate_heavyset() -> None:
+    directory = PUBLIC / "heavyset"
+    page = (directory / "index.html").read_text(encoding="utf-8")
+    text = (directory / "routines.txt").read_text(encoding="utf-8")
+    buttons = [unescape(value) for value in re.findall(r'data-copy="([^"]+)"', page)]
+    assert "\n\n".join(buttons) + "\n" == text, "HeavySet copy buttons disagree with text file"
+    assert 'href="heavyset/"' in (PUBLIC / "index.html").read_text(encoding="utf-8")
+    assert "docs.google.com" not in page and "http" not in text
+    assert len(buttons) == 6, "Expected four single days plus two shared leg choices"
+    titles = []
+    for block in buttons:
+        title, *lifts = block.splitlines()
+        titles.append(title)
+        assert title.startswith("## ")
+        assert len(lifts) == (3 if title == "## Thu - Back" else 2)
+        for group, line in zip("ABC", lifts):
+            assert line.startswith(f"{group}. ") and "," not in line
+    assert len(set(titles)) == len(titles)
+    for choice in ("Squat", "Leg Press"):
+        assert f"## Tue + Sat - Legs ({choice})\nA. {choice}\nB. Romanian Deadlift" in buttons
+    assert "## Thu - Back\nA. Pull-Ups\nB. Seated Cable Row\nC. Back Extensions" in buttons
+    assert "Swim" not in text and "choose one" not in text.lower()
+    print(f"OK public/heavyset/: {len(buttons)} lifting routines")
+
+
 def main() -> None:
+    validate_heavyset()
     active_feeds = {}
     for filename, expected_count in FILES.items():
         text = (PUBLIC / filename).read_text(encoding="utf-8")
